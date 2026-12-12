@@ -1,0 +1,40 @@
+{
+  "title": "Multi-ATS B2B Hiring & Tech Stack Signals Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "boards": {
+      "title": "Target Career Boards (URLs or 'provider:slug')",
+      "type": "array",
+      "description": "List of Greenhouse, Lever, or Ashby board URLs or shorthand slugs (e.g., 'ashby:linear', 'greenhouse:anthropic', 'lever:palantir', 'https://jobs.ashbyhq.com/openai').",
+      "editor": "stringList",
+      "default": [
+        "ashby:linear",
+        "greenhouse:cloudflare",
+        "lever:palantir"
+      ]
+    },
+    "roleKeyword": {
+      "title": "Role / Department Keyword Filter",
+      "type": "string",
+      "description": "Optional filter on job title, department, or description (e.g., 'AI', 'Security', 'Data', 'Account Executive', 'DevOps'). Leave empty for all open roles.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "onlyRemote": {
+      "title": "Only Remote-Eligible Roles",
+      "type": "boolean",
+      "description": "Filter exclusively for remote or distributed positions.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Job Signal Records",
+      "type": "integer",
+      "description": "Maximum total job signal records to return across all boards.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  },
+  "required": ["boards"]
+}

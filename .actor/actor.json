@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "ats-hiring-signals-scraper",
+  "title": "Multi-ATS B2B Hiring, Salary & Tech Stack Signals Scraper",
+  "description": "Extract live job postings, salary bands, remote policies, department growth, and detected tech-stack keywords across Greenhouse, Lever, and Ashby career boards for B2B SDRs and recruiters.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "B2B ATS Hiring & Tech Stack Signals",
+      "views": {
+        "overview": {
+          "title": "Hiring Signals Overview",
+          "transformation": {
+            "fields": [
+              "ats_provider",
+              "company_slug",
+              "job_title",
+              "department",
+              "location",
+              "is_remote",
+              "compensation_summary",
+              "detected_tech_stack",
+              "published_at",
+              "apply_url"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
